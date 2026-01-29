@@ -1,0 +1,61 @@
+version: "2"
+
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  default: standard
+  enable:
+    # Security & correctness
+    - bodyclose     # Check HTTP response body is closed
+    - gosec         # Security issues
+    - noctx         # HTTP requests without context
+
+    # Code quality
+    - dupl          # Code duplication detector
+    - goconst       # Find repeated strings that could be constants
+    - gocritic      # Comprehensive linting
+    - gocyclo       # Cyclomatic complexity
+    - misspell      # Find misspelled words
+    - prealloc      # Preallocate slices
+    - unconvert     # Unnecessary type conversions
+    - unparam       # Unused function parameters
+    - whitespace    # Whitespace issues
+
+  settings:
+    gocyclo:
+      min-complexity: 30
+
+    goconst:
+      min-len: 3
+      min-occurrences: 3
+
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+        - performance
+      disabled-checks:
+        - unnamedResult  # Too noisy for simple functions
+        - hugeParam      # Bubbletea models require value receivers
+        - httpNoBody     # http.NewRequestWithContext with nil is idiomatic
+
+    gosec:
+      excludes:
+        - G104  # Unhandled errors (we handle critical ones)
+        - G304  # File path from variable (intentional for cache)
+
+  exclusions:
+    rules:
+      # Exclude some linters from tests
+      - path: _test\.go
+        linters:
+          - dupl
+          - gosec
+          - goconst
+      # Allow file path from variable in loadCache (intentional for cache)
+      - path: main\.go
+        text: "G304"
+        linters:
+          - gosec
