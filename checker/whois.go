@@ -90,7 +90,7 @@ func (c *WHOISChecker) CheckFull(d string) domain.Result {
 		// Double-check with DNS
 		if !VerifyNotRegisteredViaDNS(d) {
 			c.cache.SetWithExpiry(d, false, "")
-			return domain.Result{Domain: d, Available: false, Error: "has DNS records"}
+			return domain.Result{Domain: d, Available: false, Error: errHasDNSRecords}
 		}
 		c.cache.SetWithExpiry(d, true, "")
 		return domain.Result{Domain: d, Available: true}
@@ -121,7 +121,7 @@ func (c *WHOISChecker) checkFullWithWhois(d string) domain.Result {
 		// Double-check with DNS
 		if !VerifyNotRegisteredViaDNS(d) {
 			c.cache.SetWithExpiry(d, false, "")
-			return domain.Result{Domain: d, Available: false, Error: "has DNS records"}
+			return domain.Result{Domain: d, Available: false, Error: errHasDNSRecords}
 		}
 		c.cache.SetWithExpiry(d, true, "")
 		return domain.Result{Domain: d, Available: true}

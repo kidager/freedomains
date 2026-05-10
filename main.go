@@ -711,8 +711,11 @@ func expandWildcard(pattern, extension, chars string, pos int, current string, r
 	}
 }
 
+// tldApp is the .app TLD constant; reused across SuggestTLDs and tests.
+const tldApp = "app"
+
 // SuggestTLDs is the list of TLDs to suggest as alternatives.
-var SuggestTLDs = []string{"com", "net", "org", "io", "co", "app"}
+var SuggestTLDs = []string{"com", "net", "org", "io", "co", tldApp}
 
 // generateSuggestions generates alternative domain suggestions for a given domain.
 func generateSuggestions(d string) []string {
