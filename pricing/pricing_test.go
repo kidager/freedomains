@@ -13,8 +13,8 @@ func TestGetFallbackPrice(t *testing.T) {
 		wantReg float64
 		wantRen float64
 	}{
-		{"com TLD", "com", 10.44, 10.44},
-		{"net TLD", "net", 11.84, 11.84},
+		{"com TLD", tldCom, 10.44, 10.44},
+		{"net TLD", tldNet, 11.84, 11.84},
 		{"io TLD", "io", 45.00, 45.00},
 		{"ai TLD", "ai", 70.00, 70.00},
 		{"unknown TLD defaults", "xyz123", 15.00, 15.00},
@@ -118,7 +118,7 @@ func TestFallbackPricesTable(t *testing.T) {
 	}
 
 	// Verify common TLDs are present
-	requiredTLDs := []string{"com", "net", "org", "io", "dev", "app", "ai", "co"}
+	requiredTLDs := []string{tldCom, tldNet, "org", "io", "dev", "app", "ai", "co"}
 	for _, tld := range requiredTLDs {
 		if _, ok := FallbackPrices[tld]; !ok {
 			t.Errorf("FallbackPrices missing required TLD: %s", tld)

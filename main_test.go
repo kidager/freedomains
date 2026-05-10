@@ -30,7 +30,7 @@ func TestGenerateDomains(t *testing.T) {
 		{
 			name:      "1 char domains",
 			length:    1,
-			extension: "com",
+			extension: tldCom,
 			wantLen:   36, // 26 letters + 10 digits
 			wantFirst: []string{"j.com", "c.com", "a.com"}, // j and c are priority keywords
 		},
@@ -44,7 +44,7 @@ func TestGenerateDomains(t *testing.T) {
 		{
 			name:      "0 length returns empty",
 			length:    0,
-			extension: "com",
+			extension: tldCom,
 			wantLen:   0,
 			wantFirst: []string{},
 		},
@@ -430,7 +430,7 @@ func TestGenerateDomainsRange(t *testing.T) {
 	t.Run("single length within limit", func(t *testing.T) {
 		cfg := testConfig()
 		gen := domain.NewGenerator(cfg.GetChars(), "")
-		domains, warning := gen.GenerateRange(2, 2, "com")
+		domains, warning := gen.GenerateRange(2, 2, tldCom)
 		// 26 letters + 10 digits + 1 dash = 37 chars, 37^2 = 1369 total
 		// Minus domains starting with hyphen (37) and ending with hyphen (37), plus "--" counted twice (+1)
 		// = 1369 - 37 - 37 + 1 = 1296
@@ -447,7 +447,7 @@ func TestGenerateDomainsRange(t *testing.T) {
 	t.Run("length beyond limit shows warning", func(t *testing.T) {
 		cfg := testConfig()
 		gen := domain.NewGenerator(cfg.GetChars(), "")
-		domains, warning := gen.GenerateRange(6, 6, "com")
+		domains, warning := gen.GenerateRange(6, 6, tldCom)
 		if len(domains) == 0 {
 			t.Error("Expected some keyword domains, got 0")
 		}
@@ -459,7 +459,7 @@ func TestGenerateDomainsRange(t *testing.T) {
 	t.Run("range spanning limit", func(t *testing.T) {
 		// Use smaller character set (letters only) to speed up test
 		gen := domain.NewGenerator("abc", "")
-		domains, warning := gen.GenerateRange(4, 6, "com")
+		domains, warning := gen.GenerateRange(4, 6, tldCom)
 		if len(domains) == 0 {
 			t.Error("Expected domains, got 0")
 		}
@@ -473,7 +473,7 @@ func TestGenerateDomainsRange(t *testing.T) {
 		cfg.NoNumbers = true
 		cfg.NoDash = true
 		gen := domain.NewGenerator(cfg.GetChars(), "")
-		domains, _ := gen.GenerateRange(2, 2, "com")
+		domains, _ := gen.GenerateRange(2, 2, tldCom)
 		// 26 letters only = 26^2 = 676
 		expectedCount := 26 * 26
 		if len(domains) != expectedCount {
@@ -515,7 +515,7 @@ func BenchmarkGenerateDomains(b *testing.B) {
 	cfg := testConfig()
 	for i := 0; i < b.N; i++ {
 		gen := domain.NewGenerator(cfg.GetChars(), "")
-		gen.GenerateRange(2, 2, "com")
+		gen.GenerateRange(2, 2, tldCom)
 	}
 }
 
@@ -1062,7 +1062,7 @@ func TestReadWordlistFile(t *testing.T) {
 		{
 			name:      "words with extension",
 			content:   "foo\nbar\nbaz",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{"foo.com", "bar.com", "baz.com"},
 		},
 		{
@@ -1074,37 +1074,37 @@ func TestReadWordlistFile(t *testing.T) {
 		{
 			name:      "mixed words and domains",
 			content:   "foo\nbar.net\nbaz",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{"foo.com", "bar.net", "baz.com"},
 		},
 		{
 			name:      "empty lines skipped",
 			content:   "foo\n\nbar\n  \nbaz",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{"foo.com", "bar.com", "baz.com"},
 		},
 		{
 			name:      "comments skipped",
 			content:   "# this is a comment\nfoo\n# another comment\nbar",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{"foo.com", "bar.com"},
 		},
 		{
 			name:      "whitespace trimmed",
 			content:   "  foo  \n\tbar\t\n  baz  ",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{"foo.com", "bar.com", "baz.com"},
 		},
 		{
 			name:      "invalid names filtered",
 			content:   "foo\n-invalid\ninvalid-\nOK\ngood",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{"foo.com", "ok.com", "good.com"}, // -invalid and invalid- filtered, OK lowercased to ok
 		},
 		{
 			name:      "empty file",
 			content:   "",
-			extension: "com",
+			extension: tldCom,
 			want:      []string{},
 		},
 		{
@@ -1152,7 +1152,7 @@ func TestReadWordlistFile(t *testing.T) {
 }
 
 func TestReadWordlistFileNotFound(t *testing.T) {
-	_, err := readWordlistFile("/nonexistent/file.txt", "com")
+	_, err := readWordlistFile("/nonexistent/file.txt", tldCom)
 	if err == nil {
 		t.Error("readWordlistFile() should error for nonexistent file")
 	}
@@ -1335,7 +1335,7 @@ func TestExpandPattern(t *testing.T) {
 		{
 			name:      "prefix wildcard *ai",
 			pattern:   "*ai",
-			extension: "com",
+			extension: tldCom,
 			chars:     "abc",
 			maxCount:  100,
 			wantMin:   3, // aai, bai, cai
@@ -1355,7 +1355,7 @@ func TestExpandPattern(t *testing.T) {
 		{
 			name:      "single char wildcard ?est",
 			pattern:   "?est",
-			extension: "com",
+			extension: tldCom,
 			chars:     "brt",
 			maxCount:  100,
 			wantMin:   3, // best, rest, test
@@ -1365,7 +1365,7 @@ func TestExpandPattern(t *testing.T) {
 		{
 			name:      "multiple wildcards *ai*",
 			pattern:   "*ai*",
-			extension: "com",
+			extension: tldCom,
 			chars:     "ab",
 			maxCount:  100,
 			wantMin:   4, // aaia, aaib, baia, baib
@@ -1375,7 +1375,7 @@ func TestExpandPattern(t *testing.T) {
 		{
 			name:      "no wildcard returns single",
 			pattern:   "test",
-			extension: "com",
+			extension: tldCom,
 			chars:     "abc",
 			maxCount:  100,
 			wantMin:   1,
@@ -1385,7 +1385,7 @@ func TestExpandPattern(t *testing.T) {
 		{
 			name:      "max count limits results",
 			pattern:   "***",
-			extension: "com",
+			extension: tldCom,
 			chars:     "abcdefghij",
 			maxCount:  20,
 			wantMin:   20,
@@ -1489,7 +1489,7 @@ func TestGetPriceInfo(t *testing.T) {
 		tld     string
 		wantNil bool
 	}{
-		{"com TLD has price", "com", false},
+		{"com TLD has price", tldCom, false},
 		{"io TLD has price", "io", false},
 		{"unknown TLD has default price", "unknowntld", false},
 	}
