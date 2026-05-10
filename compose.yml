@@ -3,6 +3,10 @@ services:
     build:
       context: .
       dockerfile: .devcontainer/Dockerfile
+      args:
+        # Read by the Dockerfile's ARG GO_VERSION; falls back to its default.
+        # `just` exports GO_VERSION from go.mod to keep this aligned.
+        GO_VERSION: ${GO_VERSION:-}
     volumes:
       - .:/workspace
       - go-mod-cache:/go/pkg/mod

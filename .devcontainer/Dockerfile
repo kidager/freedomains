@@ -1,4 +1,7 @@
-FROM golang:1.24-bookworm
+# GO_VERSION mirrors go.mod's `go` directive (major.minor only).
+# `just` exports it from go.mod so docker compose passes it through here.
+ARG GO_VERSION=1.25
+FROM golang:${GO_VERSION}-bookworm
 
 ARG TARGETARCH
 
@@ -9,8 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Install golangci-lint
-RUN curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b /usr/local/bin v2.8.0
+# golangci-lint is pinned via the Go `tool` directive in go.mod; run via
+# `go tool golangci-lint`. No standalone install needed in this image.
 
 # Install goreleaser (multi-arch)
 RUN ARCH=$(echo ${TARGETARCH} | sed 's/amd64/x86_64/;s/arm64/arm64/') && \

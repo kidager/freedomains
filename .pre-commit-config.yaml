@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -8,13 +8,17 @@ repos:
       - id: check-added-large-files
       - id: check-merge-conflict
 
-  - repo: https://github.com/golangci/golangci-lint
-    rev: v1.64.5
-    hooks:
-      - id: golangci-lint
-
+  # Go toolchain hooks - golangci-lint version lives in go.mod (tool directive),
+  # so the local hook always matches what CI runs.
   - repo: local
     hooks:
+      - id: golangci-lint
+        name: golangci-lint
+        entry: go tool golangci-lint run --timeout=5m
+        language: system
+        pass_filenames: false
+        types: [go]
+
       - id: go-test
         name: go test
         entry: just test

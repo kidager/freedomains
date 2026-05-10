@@ -48,7 +48,7 @@ func (c *Client) GetBalance() (float64, error) {
 		return 0, fmt.Errorf("failed to create request: %w", err)
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.httpClient.Do(req) // #nosec G704 -- whoxyBaseURL is a constant; only the API key is interpolated
 	if err != nil {
 		return 0, fmt.Errorf("failed to check balance: %w", err)
 	}
@@ -78,7 +78,7 @@ func (c *Client) GetHistory(domain string) ([]HistoricalRecord, error) {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.httpClient.Do(req) // #nosec G704 -- whoxyBaseURL is a constant; the domain query param is the operator-supplied lookup target
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch history: %w", err)
 	}

@@ -17,6 +17,10 @@ import (
 	"github.com/kidager/freedomains/servers"
 )
 
+// errHasDNSRecords is the error message returned when a domain reports as
+// unregistered upstream but DNS resolution finds active records.
+const errHasDNSRecords = "has DNS records"
+
 // Checker is the interface for domain availability checking.
 type Checker interface {
 	// Check returns (available, fromCache)

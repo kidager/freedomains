@@ -711,8 +711,15 @@ func expandWildcard(pattern, extension, chars string, pos int, current string, r
 	}
 }
 
+// Common TLD literals reused across SuggestTLDs and the test suite.
+const (
+	tldCom = "com"
+	tldNet = "net"
+	tldApp = "app"
+)
+
 // SuggestTLDs is the list of TLDs to suggest as alternatives.
-var SuggestTLDs = []string{"com", "net", "org", "io", "co", "app"}
+var SuggestTLDs = []string{tldCom, tldNet, "org", "io", "co", tldApp}
 
 // generateSuggestions generates alternative domain suggestions for a given domain.
 func generateSuggestions(d string) []string {
@@ -802,7 +809,7 @@ func runWordlistMode(extension string) int {
 // If a line contains a dot, it's treated as a full domain.
 // Otherwise, the extension is appended to create a domain.
 func readWordlistFile(path, extension string) ([]string, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // #nosec G703 -- path comes from a CLI flag; reading operator-supplied wordlists is the intended behaviour
 	if err != nil {
 		return nil, err
 	}

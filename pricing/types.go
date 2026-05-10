@@ -13,7 +13,7 @@ type Price struct {
 
 // ConvertToEUR converts the price from USD to EUR using an approximate rate.
 func (p *Price) ConvertToEUR() *Price {
-	if p.Currency == "EUR" {
+	if p.Currency == currencyEUR {
 		return p
 	}
 
@@ -24,7 +24,7 @@ func (p *Price) ConvertToEUR() *Price {
 		Registration: p.Registration * usdToEurRate,
 		Renewal:      p.Renewal * usdToEurRate,
 		Transfer:     p.Transfer * usdToEurRate,
-		Currency:     "EUR",
+		Currency:     currencyEUR,
 		IsEstimate:   p.IsEstimate,
 	}
 }

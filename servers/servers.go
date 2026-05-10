@@ -107,7 +107,7 @@ func DiscoverRDAP(tld string, timeout time.Duration) string {
 	}
 
 	client := &http.Client{}
-	resp, err := client.Do(req)
+	resp, err := client.Do(req) // #nosec G704 -- target URL is the hardcoded IANA RDAP bootstrap endpoint above
 	if err != nil {
 		return ""
 	}

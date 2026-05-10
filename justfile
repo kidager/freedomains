@@ -2,6 +2,11 @@
 
 set dotenv-load
 
+# Go major.minor derived from go.mod's `go` directive; passed to docker
+# compose as GO_VERSION so the dev image and go.mod stay in sync.
+go_version := `awk '/^go / {print $2}' go.mod | cut -d. -f1,2`
+export GO_VERSION := go_version
+
 default:
     just --list
 
@@ -29,9 +34,9 @@ install:
 test:
     just go test -v ./...
 
-# Run the linter
+# Run the linter (golangci-lint pinned in go.mod via the `tool` directive)
 lint:
-    just run golangci-lint run
+    just go tool golangci-lint run --timeout=5m
 
 # Run security vulnerability check
 vuln:
