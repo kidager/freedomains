@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/kidager/freedomains/compare/v1.0.0...v1.0.1) (2026-05-10)
+
+
+### Bug Fixes
+
+* **lint:** nosec G703/G704 + goconst constants, pin tools via go.mod, deps + action bumps ([968942a](https://github.com/kidager/freedomains/commit/968942a3984ca3c34c5c01b4edb3d219ccedf275))
+
 ## 1.0.0 (2026-01-29)
 
 
