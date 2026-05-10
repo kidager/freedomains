@@ -802,7 +802,7 @@ func runWordlistMode(extension string) int {
 // If a line contains a dot, it's treated as a full domain.
 // Otherwise, the extension is appended to create a domain.
 func readWordlistFile(path, extension string) ([]string, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // #nosec G703 -- path comes from a CLI flag; reading operator-supplied wordlists is the intended behaviour
 	if err != nil {
 		return nil, err
 	}
