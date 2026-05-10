@@ -491,7 +491,7 @@ func TestPopularKeywords(t *testing.T) {
 	}
 
 	// Verify expected popular keywords exist
-	expectedKeywords := []string{"ai", "app", "dev", "tech", "cloud", "pro", "go", "get"}
+	expectedKeywords := []string{"ai", tldApp, "dev", "tech", "cloud", "pro", "go", "get"}
 	for _, expected := range expectedKeywords {
 		found := false
 		for _, kw := range domain.PopularKeywords {
@@ -1279,7 +1279,7 @@ func TestApplyPrefixSuffix(t *testing.T) {
 			name:    "suffix only",
 			domains: []string{"foo.com", "bar.net"},
 			prefix:  "",
-			suffix:  "app",
+			suffix:  tldApp,
 			want:    []string{"fooapp.com", "barapp.net"},
 		},
 		{

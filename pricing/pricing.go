@@ -18,6 +18,10 @@ const (
 
 	// Cloudflare at-cost pricing API (third-party, no key needed)
 	cloudflarePricingURL = "https://cfdomainpricing.com/prices.json"
+
+	// ISO 4217 currency codes used by the pricing data.
+	currencyUSD = "USD"
+	currencyEUR = "EUR"
 )
 
 // cloudflareCache caches the Cloudflare pricing data
@@ -35,39 +39,47 @@ type cloudflarePrice struct {
 }
 
 // FallbackPrices contains Cloudflare at-cost prices as fallback (USD).
-// These are wholesale/registry prices with no markup.
+// These are wholesale/registry prices with no markup. The TLD field is
+// populated from the map key in init().
 // Source: https://cfdomainpricing.com/
 var FallbackPrices = map[string]Price{
 	// Generic TLDs
-	"com":  {TLD: "com", Registration: 10.44, Renewal: 10.44, Currency: "USD", IsEstimate: true},
-	"net":  {TLD: "net", Registration: 11.84, Renewal: 11.84, Currency: "USD", IsEstimate: true},
-	"org":  {TLD: "org", Registration: 7.50, Renewal: 10.11, Currency: "USD", IsEstimate: true},
-	"info": {TLD: "info", Registration: 17.68, Renewal: 17.68, Currency: "USD", IsEstimate: true},
-	"biz":  {TLD: "biz", Registration: 15.18, Renewal: 15.18, Currency: "USD", IsEstimate: true},
+	"com":  {Registration: 10.44, Renewal: 10.44, Currency: currencyUSD, IsEstimate: true},
+	"net":  {Registration: 11.84, Renewal: 11.84, Currency: currencyUSD, IsEstimate: true},
+	"org":  {Registration: 7.50, Renewal: 10.11, Currency: currencyUSD, IsEstimate: true},
+	"info": {Registration: 17.68, Renewal: 17.68, Currency: currencyUSD, IsEstimate: true},
+	"biz":  {Registration: 15.18, Renewal: 15.18, Currency: currencyUSD, IsEstimate: true},
 
 	// Tech TLDs
-	"io":   {TLD: "io", Registration: 45.00, Renewal: 45.00, Currency: "USD", IsEstimate: true},
-	"dev":  {TLD: "dev", Registration: 10.18, Renewal: 10.18, Currency: "USD", IsEstimate: true},
-	"app":  {TLD: "app", Registration: 12.18, Renewal: 12.18, Currency: "USD", IsEstimate: true},
-	"tech": {TLD: "tech", Registration: 49.20, Renewal: 49.20, Currency: "USD", IsEstimate: true},
-	"ai":   {TLD: "ai", Registration: 70.00, Renewal: 70.00, Currency: "USD", IsEstimate: true},
-	"co":   {TLD: "co", Registration: 26.00, Renewal: 26.00, Currency: "USD", IsEstimate: true},
+	"io":   {Registration: 45.00, Renewal: 45.00, Currency: currencyUSD, IsEstimate: true},
+	"dev":  {Registration: 10.18, Renewal: 10.18, Currency: currencyUSD, IsEstimate: true},
+	"app":  {Registration: 12.18, Renewal: 12.18, Currency: currencyUSD, IsEstimate: true},
+	"tech": {Registration: 49.20, Renewal: 49.20, Currency: currencyUSD, IsEstimate: true},
+	"ai":   {Registration: 70.00, Renewal: 70.00, Currency: currencyUSD, IsEstimate: true},
+	"co":   {Registration: 26.00, Renewal: 26.00, Currency: currencyUSD, IsEstimate: true},
 
 	// Country TLDs
-	"uk": {TLD: "uk", Registration: 4.94, Renewal: 4.94, Currency: "USD", IsEstimate: true},
-	"de": {TLD: "de", Registration: 5.91, Renewal: 5.91, Currency: "USD", IsEstimate: true},
-	"fr": {TLD: "fr", Registration: 9.19, Renewal: 9.19, Currency: "USD", IsEstimate: true},
-	"nl": {TLD: "nl", Registration: 6.70, Renewal: 6.70, Currency: "USD", IsEstimate: true},
-	"eu": {TLD: "eu", Registration: 7.85, Renewal: 7.85, Currency: "USD", IsEstimate: true},
-	"ca": {TLD: "ca", Registration: 11.50, Renewal: 11.50, Currency: "USD", IsEstimate: true},
-	"au": {TLD: "au", Registration: 12.50, Renewal: 12.50, Currency: "USD", IsEstimate: true},
+	"uk": {Registration: 4.94, Renewal: 4.94, Currency: currencyUSD, IsEstimate: true},
+	"de": {Registration: 5.91, Renewal: 5.91, Currency: currencyUSD, IsEstimate: true},
+	"fr": {Registration: 9.19, Renewal: 9.19, Currency: currencyUSD, IsEstimate: true},
+	"nl": {Registration: 6.70, Renewal: 6.70, Currency: currencyUSD, IsEstimate: true},
+	"eu": {Registration: 7.85, Renewal: 7.85, Currency: currencyUSD, IsEstimate: true},
+	"ca": {Registration: 11.50, Renewal: 11.50, Currency: currencyUSD, IsEstimate: true},
+	"au": {Registration: 12.50, Renewal: 12.50, Currency: currencyUSD, IsEstimate: true},
 
 	// New TLDs
-	"xyz":    {TLD: "xyz", Registration: 11.18, Renewal: 11.18, Currency: "USD", IsEstimate: true},
-	"club":   {TLD: "club", Registration: 10.18, Renewal: 10.18, Currency: "USD", IsEstimate: true},
-	"online": {TLD: "online", Registration: 29.18, Renewal: 29.18, Currency: "USD", IsEstimate: true},
-	"site":   {TLD: "site", Registration: 25.18, Renewal: 25.18, Currency: "USD", IsEstimate: true},
-	"store":  {TLD: "store", Registration: 49.18, Renewal: 49.18, Currency: "USD", IsEstimate: true},
+	"xyz":    {Registration: 11.18, Renewal: 11.18, Currency: currencyUSD, IsEstimate: true},
+	"club":   {Registration: 10.18, Renewal: 10.18, Currency: currencyUSD, IsEstimate: true},
+	"online": {Registration: 29.18, Renewal: 29.18, Currency: currencyUSD, IsEstimate: true},
+	"site":   {Registration: 25.18, Renewal: 25.18, Currency: currencyUSD, IsEstimate: true},
+	"store":  {Registration: 49.18, Renewal: 49.18, Currency: currencyUSD, IsEstimate: true},
+}
+
+func init() {
+	for k, v := range FallbackPrices {
+		v.TLD = k
+		FallbackPrices[k] = v
+	}
 }
 
 // Client provides access to pricing APIs.
@@ -153,7 +165,7 @@ func (c *Client) getPriceFromNameSilo(tld string) (*Price, error) {
 			Registration: price.Registration,
 			Renewal:      price.Renewal,
 			Transfer:     price.Transfer,
-			Currency:     "USD",
+			Currency:     currencyUSD,
 			IsEstimate:   false,
 		}, nil
 	}
@@ -189,7 +201,7 @@ func (c *Client) getCloudflarePrice(tld string) *Price {
 				TLD:          tld,
 				Registration: price.Registration,
 				Renewal:      price.Renewal,
-				Currency:     "USD",
+				Currency:     currencyUSD,
 				IsEstimate:   false, // Real Cloudflare at-cost price
 			}
 		}
@@ -209,7 +221,7 @@ func (c *Client) getCloudflarePrice(tld string) *Price {
 			TLD:          tld,
 			Registration: price.Registration,
 			Renewal:      price.Renewal,
-			Currency:     "USD",
+			Currency:     currencyUSD,
 			IsEstimate:   false,
 		}
 	}
@@ -266,7 +278,7 @@ func (c *Client) getFallbackPrice(tld string) (*Price, error) {
 		TLD:          tld,
 		Registration: 15.00,
 		Renewal:      15.00,
-		Currency:     "USD",
+		Currency:     currencyUSD,
 		IsEstimate:   true,
 	}, nil
 }
