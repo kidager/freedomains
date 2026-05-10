@@ -22,6 +22,10 @@ const (
 	// ISO 4217 currency codes used by the pricing data.
 	currencyUSD = "USD"
 	currencyEUR = "EUR"
+
+	// TLD constants reused as map keys / in tests to avoid goconst dupes.
+	tldCom = "com"
+	tldNet = "net"
 )
 
 // cloudflareCache caches the Cloudflare pricing data
@@ -44,8 +48,8 @@ type cloudflarePrice struct {
 // Source: https://cfdomainpricing.com/
 var FallbackPrices = map[string]Price{
 	// Generic TLDs
-	"com":  {Registration: 10.44, Renewal: 10.44, Currency: currencyUSD, IsEstimate: true},
-	"net":  {Registration: 11.84, Renewal: 11.84, Currency: currencyUSD, IsEstimate: true},
+	tldCom: {Registration: 10.44, Renewal: 10.44, Currency: currencyUSD, IsEstimate: true},
+	tldNet: {Registration: 11.84, Renewal: 11.84, Currency: currencyUSD, IsEstimate: true},
 	"org":  {Registration: 7.50, Renewal: 10.11, Currency: currencyUSD, IsEstimate: true},
 	"info": {Registration: 17.68, Renewal: 17.68, Currency: currencyUSD, IsEstimate: true},
 	"biz":  {Registration: 15.18, Renewal: 15.18, Currency: currencyUSD, IsEstimate: true},
