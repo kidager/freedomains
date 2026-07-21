@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.2](https://github.com/kidager/freedomains/compare/v1.0.1...v1.0.2) (2026-07-21)
+
+
+### Dependencies
+
+* **actions:** bump codecov/codecov-action from 5.5.2 to 6.0.1 ([cddeb56](https://github.com/kidager/freedomains/commit/cddeb56454512cf78d5a6ac146fa08716f98afcb))
+* **actions:** bump docker/setup-buildx-action from 3.12.0 to 4.0.0 ([59d6c79](https://github.com/kidager/freedomains/commit/59d6c79bec97cd6e071fc4318722c6dc6275c459))
+* **actions:** bump googleapis/release-please-action from 4.4.0 to 5.0.0 ([344ce17](https://github.com/kidager/freedomains/commit/344ce17ba795483f9bd59248c982e8d6bbdc5583))
+* **actions:** bump goreleaser/goreleaser-action from 7.2.1 to 7.2.2 ([4e933af](https://github.com/kidager/freedomains/commit/4e933afd4d5e6015ec8cdf637f2155858b966ae6))
+* **actions:** bump sigstore/cosign-installer from 4.0.0 to 4.1.2 ([e98d05b](https://github.com/kidager/freedomains/commit/e98d05baed093428ae31e9d27a5c1ee1e3ab0bf6))
+
 ## [1.0.1](https://github.com/kidager/freedomains/compare/v1.0.0...v1.0.1) (2026-05-10)
 
 
