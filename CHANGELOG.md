@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3](https://github.com/kidager/freedomains/compare/v1.0.2...v1.0.3) (2026-10-12)
+
+
+### Dependencies
+
+* go 1.27, actions and images, release assets via kidager-bot releases ([5e1838f](https://github.com/kidager/freedomains/commit/5e1838f3a6b8358450e3d88018530e4276aea1a8))
+* **go:** go 1.27.2 ([a5d007b](https://github.com/kidager/freedomains/commit/a5d007b3869f2572822b4bfdbd0af62f3033e569))
+
 ## [1.0.2](https://github.com/kidager/freedomains/compare/v1.0.1...v1.0.2) (2026-07-21)
 
 
