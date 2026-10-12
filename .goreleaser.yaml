@@ -99,6 +99,11 @@ docker_signs:
       - "${artifact}"
       - "--yes"
 
+release:
+  # kidager-bot creates the release; only upload the assets
+  mode: keep-existing
+  replace_existing_artifacts: true
+
 checksum:
   name_template: "checksums.txt"
 

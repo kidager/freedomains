@@ -3,13 +3,22 @@ updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     commit-message:
       prefix: "deps(go)"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     commit-message:
       prefix: "deps(actions)"
+
+  - package-ecosystem: docker
+    directories:
+      - /infra
+      - /.devcontainer
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps(docker)"
