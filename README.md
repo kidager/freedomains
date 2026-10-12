@@ -21,17 +21,9 @@ A fast CLI tool to check domain name availability using RDAP, WHOIS, and DNS pro
 
 ## Installation
 
-### Homebrew (macOS/Linux)
+### Download Binary
 
-```bash
-brew install kidager/tap/freedomains
-```
-
-### Go Install
-
-```bash
-go install github.com/kidager/freedomains@latest
-```
+Download the latest release from [GitHub Releases](https://github.com/kidager/freedomains/releases).
 
 ### Docker
 
@@ -39,9 +31,13 @@ go install github.com/kidager/freedomains@latest
 docker run --rm ghcr.io/kidager/freedomains example.com
 ```
 
-### Download Binary
+The image is private: log in to `ghcr.io` with a token that can read packages first.
 
-Download the latest release from [GitHub Releases](https://github.com/kidager/freedomains/releases).
+### From Source
+
+```bash
+just build-host
+```
 
 ## Usage
 
