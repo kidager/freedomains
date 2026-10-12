@@ -61,6 +61,14 @@ jobs:
       - name: Install Syft
         uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
 
+      # kidager-bot token for the cask commit, only granted to tag runs
+      - name: Homebrew tap token
+        id: tap
+        uses: kidager/actions/token@7c1437cb5d019b950cc49d69315c3a3fbe4e5bc6 # v1.1.0
+        with:
+          repository: kidager/homebrew-tap
+          permissions: '{"contents": "write"}'
+
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
@@ -70,3 +78,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GORELEASER_CURRENT_TAG: ${{ env.TAG }}
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ steps.tap.outputs.token }}
