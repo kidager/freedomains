@@ -104,6 +104,22 @@ release:
   mode: keep-existing
   replace_existing_artifacts: true
 
+homebrew_casks:
+  - name: freedomains
+    binaries:
+      - freedomains
+    repository:
+      owner: kidager
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
+    commit_msg_template: "chore(brew): update {{ .ProjectName }} cask to {{ .Tag }}"
+    directory: Casks
+    homepage: "https://github.com/kidager/freedomains"
+    description: "CLI tool to check domain availability"
+
 checksum:
   name_template: "checksums.txt"
 
