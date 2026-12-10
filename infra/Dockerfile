@@ -1,5 +1,5 @@
 # Build stage to get CA certificates
-FROM alpine:3.24 AS certs
+FROM alpine:3.25 AS certs
 RUN apk add --no-cache ca-certificates
 
 # Final minimal image
