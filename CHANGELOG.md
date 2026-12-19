@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4](https://github.com/kidager/freedomains/compare/v1.0.3...v1.0.4) (2026-12-19)
+
+
+### Dependencies
+
+* **actions:** bump goreleaser/goreleaser-action from 7.2.3 to 7.3.0 ([#30](https://github.com/kidager/freedomains/issues/30)) ([fe82ae5](https://github.com/kidager/freedomains/commit/fe82ae50cdc189a1023317c931ae2b69d8b9b3c9))
+* **go:** Go 1.27.5, fixes the standard library vulnerabilities govulncheck reports ([1bba338](https://github.com/kidager/freedomains/commit/1bba338f20428cf7195d49f9f4b56cf4c69306c5))
+
 ## [1.0.3](https://github.com/kidager/freedomains/compare/v1.0.2...v1.0.3) (2026-10-12)
 
 
