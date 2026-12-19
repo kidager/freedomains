@@ -1,6 +1,6 @@
 module github.com/kidager/freedomains
 
-go 1.27.2
+go 1.27.5
 
 require (
 	github.com/charmbracelet/bubbles v1.0.0
