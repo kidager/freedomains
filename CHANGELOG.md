@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/kidager/freedomains/compare/v1.0.5...v1.1.0) (2026-12-20)
+
+
+### Features
+
+* **release:** public install paths with homebrew cask and license ([1ef6d3a](https://github.com/kidager/freedomains/commit/1ef6d3a5e172ae9e344e8d57debb23db189d5c74))
+
 ## [1.0.5](https://github.com/kidager/freedomains/compare/v1.0.4...v1.0.5) (2026-12-20)
 
 
