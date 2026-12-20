@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.5](https://github.com/kidager/freedomains/compare/v1.0.4...v1.0.5) (2026-12-20)
+
+
+### Dependencies
+
+* **actions:** bump actions/setup-go from 7.0.0 to 7.1.0 ([973318b](https://github.com/kidager/freedomains/commit/973318b7c62b95ad74f9a58c00441852b608bafd))
+* **actions:** bump anchore/sbom-action/download-syft ([2a5b0e2](https://github.com/kidager/freedomains/commit/2a5b0e2c0fd45d2ae9ff46291d043f036794f736))
+* **actions:** bump docker/login-action from 4.6.0 to 4.8.0 ([19e4929](https://github.com/kidager/freedomains/commit/19e4929c79720ca7cd6a60edf8eb38857cea4af2))
+* **actions:** bump sigstore/cosign-installer from 4.1.2 to 4.1.4 ([313a9d1](https://github.com/kidager/freedomains/commit/313a9d196beb62f87f94e290de25dcc9add4711c))
+* **docker:** bump alpine from 3.24 to 3.25 in /infra ([982e6cc](https://github.com/kidager/freedomains/commit/982e6cc87f755f97a38adc86b3b370bfe33a2690))
+* **go:** bump github.com/charmbracelet/bubbles from 1.0.0 to 1.0.1 ([8d11b7d](https://github.com/kidager/freedomains/commit/8d11b7de7716fb435519f33a5e439abe4b567b94))
+* **go:** bump github.com/charmbracelet/bubbletea from 1.3.10 to 1.3.11 ([ae963da](https://github.com/kidager/freedomains/commit/ae963dac24a627455d57119e0c6233faf7d17cce))
+* **go:** bump github.com/charmbracelet/lipgloss from 1.1.0 to 1.1.1 ([3f16e34](https://github.com/kidager/freedomains/commit/3f16e34ceae6864c092954eef6391b43966949f3))
+* **go:** bump github.com/golangci/golangci-lint/v2 ([9647348](https://github.com/kidager/freedomains/commit/96473480d45230cbb4bb734c6a069e0396c84d80))
+
 ## [1.0.4](https://github.com/kidager/freedomains/compare/v1.0.3...v1.0.4) (2026-12-19)
 
 
