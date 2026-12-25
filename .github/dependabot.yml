@@ -1,24 +1,40 @@
 version: 2
 updates:
+  # Second Sunday of the month at 13:00, minors and patches in one PR per type
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 13 * * sun#2"
+      timezone: Europe/Paris
     commit-message:
       prefix: "deps(go)"
+    groups:
+      go:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 13 * * sun#2"
+      timezone: Europe/Paris
     commit-message:
       prefix: "deps(actions)"
+    groups:
+      actions:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: docker
     directories:
       - /infra
       - /.devcontainer
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 13 * * sun#2"
+      timezone: Europe/Paris
     commit-message:
       prefix: "deps(docker)"
+    groups:
+      docker:
+        update-types: ["minor", "patch"]
