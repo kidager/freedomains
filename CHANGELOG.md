@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/kidager/freedomains/compare/v1.1.0...v1.1.1) (2026-12-25)
+
+
+### Continuous Integration
+
+* **dependabot:** monthly updates on the second Sunday, grouped ([e5e4e43](https://github.com/kidager/freedomains/commit/e5e4e438b24539617b5ab1c0b44eeb0e8e945caa))
+
 ## [1.1.0](https://github.com/kidager/freedomains/compare/v1.0.5...v1.1.0) (2026-12-20)
 
 
